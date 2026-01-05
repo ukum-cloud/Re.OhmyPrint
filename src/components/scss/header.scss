@@ -1,0 +1,125 @@
+.header-modal {
+  // max-width: 1920px;
+  height: 50px;
+  overflow: hidden;
+  background: #f97c82;
+  position: relative;
+  .modal-content-wrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    .modal-text {
+      color: white;
+      font-size: 2.4rem;
+      font-weight: 700;
+    }
+  }
+}
+
+header {
+  .header-inner {
+    // background: red;
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 160px 0 160px;
+    align-items: center;
+    margin: 0 auto;
+    .header-center {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%);
+      h1 {
+        img {
+          height: 40px;
+        }
+      }
+    }
+    .header-right {
+      align-items: center;
+      display: flex;
+      gap: 20px;
+      .header-search-warp {
+        position: relative;
+        span {
+          input {
+            width: 120px;
+            height: 50px;
+            border-radius: 25px;
+            border: 2px solid #eb539e;
+          }
+        }
+        img {
+          position: absolute;
+          top: 50%;
+          right: 0px;
+          transform: translate(-50%, -50%);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1010px) {
+  header {
+    .header-inner {
+      justify-content: end;
+      .header-left {
+        display: none;
+      }
+      .header-center {
+        left: 200px;
+      }
+    }
+  }
+  .header-modal {
+    .modal-content-wrap {
+      .modal-text {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+@media (max-width: 770px) {
+  .header-modal {
+    .modal-content-wrap {
+      .modal-text {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  header {
+    .header-inner {
+      height: 150px;
+      justify-content: end;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 20px;
+      .header-left {
+        display: none;
+      }
+      .header-center {
+        position: static;
+        left: 180px;
+        transform: translate(0%);
+        h1 {
+          img {
+            height: 40px;
+          }
+        }
+      }
+    }
+  }
+  .header-modal {
+    display: none;
+  }
+}

@@ -1,0 +1,212 @@
+/* ===================== MAIN SECTION ===================== */
+
+.main-section {
+  position: relative;
+  width: 100%;
+}
+
+/* ===================== SWIPER BG ===================== */
+
+.swiper-bg {
+  padding: 0 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* ===================== LEFT HERO ===================== */
+
+.swiper-left {
+  flex-shrink: 0;
+  position: relative;
+  width: 750px;
+  height: 700px;
+  border: 1px solid white;
+  background: rgba(#fff, 0.2);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  cursor: pointer;
+
+  /* TEXT */
+  p {
+    font-weight: 900;
+    font-size: 100px;
+    color: white;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    z-index: 1;
+  }
+
+  /* IMAGE */
+  img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 550px;
+    opacity: 0;
+    transform: translate(-50%, -40%);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    z-index: 2;
+    pointer-events: none;
+  }
+}
+
+/* ===================== ACTIVE SLIDE (LEFT ONLY) ===================== */
+
+.swiper-slide-active .swiper-left p {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.swiper-slide-active .swiper-left img {
+  opacity: 1;
+  transform: translate(-50%, -45%);
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ===================== SUB TAB ===================== */
+
+.subtab-wrap {
+  flex: 1;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.subtab {
+  position: relative;
+  width: 100%;
+  height: 130px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  &.active::after {
+    opacity: 0;
+  }
+
+  .text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 4px;
+    color: #fff;
+    font-size: 14px;
+    margin: 0 26px 14px 0;
+    z-index: 2;
+
+    p {
+      font-weight: 300;
+    }
+
+    strong {
+      font-weight: 500;
+      font-size: 18px;
+    }
+  }
+
+  &.active .text {
+    opacity: 0;
+  }
+
+  &:hover::after {
+    background: rgba(0, 0, 0, 0.9);
+    opacity: 1;
+  }
+
+  &:hover .text {
+    opacity: 1;
+  }
+}
+
+.subtab-more {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 4px;
+
+  &:hover .subtab-more-icon {
+    transition: 0.3s;
+    transform: translateY(1rem);
+  }
+  .subtab-more-text {
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: white;
+  }
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  color: #fff;
+}
+
+.swiper-pagination {
+  position: absolute;
+  bottom: -200px; // 👈 더 내리고 싶으면 -40px, -50px
+  text-align: center;
+}
+
+/* 기본 점 */
+.swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  opacity: 1;
+  transition: all 0.3s ease;
+  margin: 0 6px !important;
+}
+
+/* 현재 페이지 (길쭉한 바) */
+.swiper-pagination-bullet-active {
+  width: 30px; // 👈 바 길이
+  background: #fff;
+  border-radius: 4px;
+}
+/* ===================== FLOAT ===================== */
+
+@keyframes float {
+  0% {
+    transform: translate(-50%, -45%);
+  }
+  50% {
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    transform: translate(-50%, -45%);
+  }
+}
+
+@media (max-width: 1120px) {
+  .swiper-left {
+    display: none;
+  }
+}
